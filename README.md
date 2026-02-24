@@ -8,6 +8,8 @@ Personal local AI assistant built with:
 - **Zod** (runtime validation)
 - **Ollama / Llama server** (local LLM)
 
+On windows for now
+
 ---
 
 ## Objective
