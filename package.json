@@ -1,0 +1,51 @@
+{
+  "name": "nodeassistant",
+  "version": "1.0.0",
+  "description": "Assistant server with LLM / STT / TTS model layers.",
+  "main": "dist/app.js",
+  "scripts": {
+    "start": "tsc && node dist/server.js",
+    "stt": "uvicorn services.stt.app:app --host 0.0.0.0 --port 8000",
+    "tts": "uvicorn services.tts.app:app --host 0.0.0.0 --port 8001",
+    "python:all": "concurrently \"npm run stt\" \"npm run tts\"",
+    "start:all": "concurrently \"npm run start\" \"npm run python:all\"",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "ollama": "ollama serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nottalonted/NodeAssistant.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nottalonted/NodeAssistant/issues"
+  },
+  "homepage": "https://github.com/nottalonted/NodeAssistant#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.0.0",
+    "@types/swagger-ui-express": "^4.1.8",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.0.1",
+    "globals": "^17.3.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.5",
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "form-data": "^4.0.5",
+    "multer": "^2.0.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.3.6"
+  }
+}
